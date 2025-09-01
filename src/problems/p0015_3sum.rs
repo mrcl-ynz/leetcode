@@ -12,70 +12,70 @@ struct Solution {}
 
 #[allow(dead_code)]
 impl Solution {
-    pub fn three_sum(mut nums: Vec<i32>) -> Vec<Vec<i32>> {
-        nums.sort();
+  pub fn three_sum(mut nums: Vec<i32>) -> Vec<Vec<i32>> {
+    nums.sort();
 
-        let mut result = vec![];
+    let mut result = vec![];
 
-        for i in 0..nums.len() {
-            if i > 0 && nums[i] == nums[i - 1] {
-                continue;
+    for i in 0..nums.len() {
+      if i > 0 && nums[i] == nums[i - 1] {
+        continue;
+      }
+
+      let mut left = i + 1;
+      let mut right = nums.len() - 1;
+
+      while left < right {
+        let sum = nums[i] + nums[left] + nums[right];
+
+        if sum == 0 {
+          result.push(vec![nums[i], nums[left], nums[right]]);
+
+          loop {
+            left += 1;
+
+            if left >= right || nums[left] != nums[left - 1] {
+              break;
             }
-
-            let mut left = i + 1;
-            let mut right = nums.len() - 1;
-
-            while left < right {
-                let sum = nums[i] + nums[left] + nums[right];
-
-                if sum == 0 {
-                    result.push(vec![nums[i], nums[left], nums[right]]);
-
-                    loop {
-                        left += 1;
-
-                        if left >= right || nums[left] != nums[left - 1] {
-                            break;
-                        }
-                    }
-                }
-
-                match sum < 0 {
-                    true => left += 1,
-                    false => right -= 1,
-                }
-            }
+          }
         }
 
-        result
+        match sum < 0 {
+          true => left += 1,
+          false => right -= 1,
+        }
+      }
     }
+
+    result
+  }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+  use super::*;
 
-    #[test]
-    fn test_1() {
-        let nums = vec![-1, 0, 1, 2, -1, -4];
-        let result = vec![vec![-1, -1, 2], vec![-1, 0, 1]];
+  #[test]
+  fn test_1() {
+    let nums = vec![-1, 0, 1, 2, -1, -4];
+    let result = vec![vec![-1, -1, 2], vec![-1, 0, 1]];
 
-        assert_eq!(Solution::three_sum(nums), result);
-    }
+    assert_eq!(Solution::three_sum(nums), result);
+  }
 
-    #[test]
-    fn test_2() {
-        let nums = vec![0, 1, 1];
-        let result: Vec<Vec<_>> = vec![];
+  #[test]
+  fn test_2() {
+    let nums = vec![0, 1, 1];
+    let result: Vec<Vec<_>> = vec![];
 
-        assert_eq!(Solution::three_sum(nums), result);
-    }
+    assert_eq!(Solution::three_sum(nums), result);
+  }
 
-    #[test]
-    fn test_3() {
-        let nums = vec![0, 0, 0];
-        let result = vec![vec![0, 0, 0]];
+  #[test]
+  fn test_3() {
+    let nums = vec![0, 0, 0];
+    let result = vec![vec![0, 0, 0]];
 
-        assert_eq!(Solution::three_sum(nums), result);
-    }
+    assert_eq!(Solution::three_sum(nums), result);
+  }
 }
