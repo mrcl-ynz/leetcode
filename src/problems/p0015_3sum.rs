@@ -18,6 +18,10 @@ impl Solution {
         let mut result = vec![];
 
         for i in 0..nums.len() {
+            if i > 0 && nums[i] == nums[i - 1] {
+                continue;
+            }
+
             let mut left = i + 1;
             let mut right = nums.len() - 1;
 
@@ -27,7 +31,13 @@ impl Solution {
                 if sum == 0 {
                     result.push(vec![nums[i], nums[left], nums[right]]);
 
-                    break;
+                    loop {
+                        left += 1;
+
+                        if left >= right || nums[left] != nums[left - 1] {
+                            break;
+                        }
+                    }
                 }
 
                 match sum < 0 {
