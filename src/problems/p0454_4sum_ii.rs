@@ -22,18 +22,18 @@ impl Solution {
   pub fn four_sum_count(
     nums1: Vec<i32>, nums2: Vec<i32>, nums3: Vec<i32>, nums4: Vec<i32>,
   ) -> i32 {
-    let mut visited = HashMap::new();
+    let mut sums = HashMap::new();
 
     nums1.iter().flat_map(|x| nums2.iter().map(move |y| (x, y))).for_each(
       |(x, y)| {
-        visited.entry(x + y).and_modify(|c| *c += 1).or_insert(1);
+        sums.entry(x + y).and_modify(|c| *c += 1).or_insert(1);
       },
     );
 
     nums3
       .iter()
       .flat_map(|z| nums4.iter().map(move |w| (z, w)))
-      .filter_map(|(z, w)| visited.get(&-(z + w)))
+      .filter_map(|(z, w)| sums.get(&-(z + w)))
       .sum()
   }
 }
